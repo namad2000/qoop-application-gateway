@@ -1,0 +1,159 @@
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: true
+              lower-case-service-id: true
+          routes:
+            # g-wallet url mapping
+            - id: gwms
+              uri: lb://gwms
+              predicates:
+                - Path=/gwms/**
+              filters:
+                - StripPrefix=1
+            # hovitech url mapping
+            - id: oauth
+              uri: lb://hovitech-external
+              predicates:
+                - Path=/oauth/**
+              filters:
+                - StripPrefix=1
+            # gcms url mapping
+            - id: gcms
+              uri: lb://gcms
+              predicates:
+                - Path=/gcms/**
+              filters:
+                - StripPrefix=1
+            # gpay url mapping
+            - id: gpay
+              uri: lb://gpay
+              predicates:
+                - Path=/gpay/**
+              filters:
+                - StripPrefix=1
+            # gpeyk url mapping
+            - id: gpeyk
+              uri: lb://gpeyk
+              predicates:
+                - Path=/gpeyk/**
+              filters:
+                - StripPrefix=1
+            # gcustomer url mapping
+            - id: gcustomer
+              uri: lb://gcustomer
+              predicates:
+                - Path=/gcustomer/**
+              filters:
+                - StripPrefix=1
+            # gorg url mapping
+            - id: gorg
+              uri: lb://gorg
+              predicates:
+                - Path=/gorg/**
+              filters:
+                - StripPrefix=1
+
+
+green:
+  doc:
+    swagger-ui:
+      urls:
+        - name: Green OAUTH
+          url: /oauth/api/v3/api-docs
+        - name: Green CMS
+          url: /gcms/api/v3/api-docs
+        - name: Green PAY
+          url: /gpay/api/v3/api-docs
+        - name: Green WMS
+          url: /gwms/api/v3/api-docs
+        - name: Green PEYK
+          url: /gpeyk/api/v3/api-docs
+        - name: Green CUSTOMER
+          url: /gcustomer/api/v3/api-docs
+        - name: Green ORG FUNDAMENTAL
+          url: /gorg/api/v3/api-docs
+
+
+  security:
+    hovitech:
+      api:
+        baseUrl: ${HOVITECH_BASE_URL:https://kc1.apc.kasbinozone.ir}
+      admin-user:
+        realm: ${HOVITECH_ADMIN_REALM:greenbank-admin}
+      normal-user:
+        realm: ${HOVITECH_NORMAL_USER_REALM:kasbino}
+    path-contain:
+      keyword: /green-app/
+      reject-status: 403
+    whitelist-urls:
+      - /oauth/api/green-app/login
+      - /oauth/api/green-app/logout
+      - /oauth/api/green-app/refreshToken
+      - /oauth/api/green-app/signup/**
+      - /oauth/api/green-app/kyc/**
+      - /oauth/api/green-app/forgetUsername/**
+      - /oauth/api/green-app/forgetPassword/**
+      - /oauth/api/green-app/changeMobile/**
+
+      - /v3/api-docs/**
+      - /swagger-ui/**
+      - /webjars/**
+      - /swagger-resources/**
+      - /swagger-ui.html
+      - /webjars/
+      - /swagger-resources
+      - /favicon.ico
+      - /api/v3/api-docs
+
+      - /oauth/api/v3/api-docs/**
+      - /oauth/api/swagger-ui/**
+      - /oauth/api/swagger-ui.html
+      - /oauth/api/webjars/**
+      - /oauth/api/swagger-resources/**
+
+      - /gcms/api/v3/api-docs/**
+      - /gcms/api/swagger-ui/**
+      - /gcms/api/swagger-ui.html
+      - /gcms/api/webjars/**
+      - /gcms/api/swagger-resources/**
+
+      - /gpay/api/v3/api-docs/**
+      - /gpay/api/swagger-ui/**
+      - /gpay/api/swagger-ui.html
+      - /gpay/api/webjars/**
+      - /gpay/api/swagger-resources/**
+
+      - /gwms/api/v3/api-docs/**
+      - /gwms/api/swagger-ui/**
+      - /gwms/api/swagger-ui.html
+      - /gwms/api/webjars/**
+      - /gwms/api/swagger-resources/**
+
+      - /gpeyk/api/v3/api-docs/**
+      - /gpeyk/api/swagger-ui/**
+      - /gpeyk/api/swagger-ui.html
+      - /gpeyk/api/webjars/**
+      - /gpeyk/api/swagger-resources/**
+
+      - /gorg/api/v3/api-docs/**
+      - /gorg/api/swagger-ui/**
+      - /gorg/api/swagger-ui.html
+      - /gorg/api/webjars/**
+      - /gorg/api/swagger-resources/**
+
+      - /gcustomer/api/v3/api-docs/**
+      - /gcustomer/api/swagger-ui/**
+      - /gcustomer/api/swagger-ui.html
+      - /gcustomer/api/webjars/**
+      - /gcustomer/api/swagger-resources/**
+
+logging:
+  level:
+    com.netflix.eureka: DEBUG
+    com.netflix.discovery: DEBUG
+    org.springframework.cloud: DEBUG
